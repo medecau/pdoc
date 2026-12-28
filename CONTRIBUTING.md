@@ -15,7 +15,7 @@ please consider contributing in the following areas:
 To get started hacking on pdoc, please install [uv](https://docs.astral.sh/uv/). Then, do the following:
 
 ```shell
-git clone https://github.com/mitmproxy/pdoc.git
+git clone https://github.com/medecau/pdoc.git
 cd pdoc
 uv run pdoc --help
 ```
@@ -48,10 +48,10 @@ Alternatively, CI will automatically update all snapshots.
 Please check [docs/README.md](./docs/README.md) for instructions.
 
 
-## Release Process
+## Versions
 
-If you are the current maintainer of pdoc,
-you can perform the following steps to ship a release:
+This fork is installed from git and is not published to PyPI. Versions are date-based, `YYYY.M.N`: year, month without a
+leading zero, and a number that starts at 0 each month. To make a new version:
 
-1. Invoke the release workflow from the GitHub UI: https://github.com/mitmproxy/pdoc/actions/workflows/release.yml
-2. The spawned workflow run will require manual deploy confirmation on GitHub twice: https://github.com/mitmproxy/pdoc/actions
+1. Set `__version__` in `pdoc/__init__.py` and push to `main`.
+2. Tag that commit `v<version>`, for example `v2026.12.0`, and push the tag.

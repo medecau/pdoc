@@ -94,12 +94,3 @@ jobs:
     with:
       jobs: ${{ toJSON(needs) }}
       allowed-skips: '["attest"]'
-
-  deploy:
-    uses: mhils/workflows/.github/workflows/python-deploy.yml@8fe88b311a66c441e01edfebe4cd90d8a47fa335
-    with:
-      artifact-name: wheels
-    needs: check
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags')
-    secrets:
-      password: ${{ secrets.TWINE_PASSWORD }}
