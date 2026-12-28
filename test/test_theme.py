@@ -21,19 +21,29 @@ PAGE = "#212529"
 """Background color of the dark page. This is the text color of the light page."""
 
 ADJUSTED = {
-    # sRGB has no dark yellow or light blue that is as vivid as the original. The lightness makes up for
-    # it, so that they stand out from the page (or a regular link) as much as they do in light mode.
-    "#fff598": "#433d00",
-    "#1659c5": "#69a1ff",
-    # Slightly lighter to keep a contrast of 4.5:1.
-    "#aa22ff": "#ba69ff",
+    # sRGB has no light blue that is vivid enough to tell link hover and link apart, so it is darker instead.
+    "#1659c5": "#70a6ff",
+    # Slightly lighter to be readable on all backgrounds.
+    "#aa22ff": "#bc70ff",
 }
+
+stylesheets = [
+    *templates.glob("*.css"),
+    templates / "resources/bootstrap-reboot.min.css",
+]
+PAIR = re.compile(r"light-dark\((#\w+), ?(#\w+)\)")
+
+
+def six_digits(color: str) -> str:
+    color = color.lower()
+    return color if len(color) == 7 else "#" + "".join(2 * x for x in color[1:])
+
 
 pairs = sorted(
     {
-        (file.name, *(f"#{x.lower() if len(x) == 6 else x.lower() * 2}" for x in pair))
-        for file in templates.glob("*.css")
-        for pair in re.findall(r"light-dark\(#(\w+), #(\w+)\)", file.read_text("utf8"))
+        (file.name, six_digits(light), six_digits(dark))
+        for file in stylesheets
+        for light, dark in PAIR.findall(file.read_text("utf8"))
     }
 )
 
@@ -107,11 +117,23 @@ def test_dark_colors(file: str, light: str, dark: str):
     assert dark == expected, f"Wrong dark equivalent of {light} in {file}."
 
     if file == "syntax-highlighting.css" and light not in ("#f8f8f8", "#ffffcc"):
-        assert contrast(dark, dark_equivalent("#f8f8f8")) >= min(
-            contrast(light, "#f8f8f8") * 0.98, 4.5
-        )
+        # code block, signature, highlighted line
+        for background in ("#f8f8f8", "#eeeeee", "#fff598"):
+            assert contrast(dark, dark_equivalent(background)) >= min(
+                contrast(light, background) * 0.95, 4.5
+            )
+
+
+@pytest.mark.parametrize("file", stylesheets, ids=lambda x: x.name)
+def test_no_single_colors(file: Path):
+    """All colors should be a light-dark() pair, for example after merging changes from upstream."""
+    rest = PAIR.sub("", file.read_text("utf8"))
+    if file.name == "bootstrap-reboot.min.css":
+        # only the parts that pdoc's own stylesheets do not override
+        rest = "".join(re.findall(r"(?:body|kbd){.*?}", rest))
+    assert not re.findall(r"#[0-9a-fA-F]{3,8}\b", rest)
 
 
 if __name__ == "__main__":
     for color in sys.argv[1:]:
-        print(color, "->", dark_equivalent(color))
+        print(color, "->", dark_equivalent(six_digits(color)))

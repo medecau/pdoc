@@ -35,7 +35,7 @@ span.linenos { color: inherit; background-color: transparent; padding-left: 5px;
 .pdoc-code .nb { color: light-dark(#008000, #60c759) } /* Name.Builtin */
 .pdoc-code .nc { color: light-dark(#0000FF, #a2c1ff); font-weight: bold } /* Name.Class */
 .pdoc-code .no { color: light-dark(#880000, #ffc3b9) } /* Name.Constant */
-.pdoc-code .nd { color: light-dark(#AA22FF, #ba69ff) } /* Name.Decorator */
+.pdoc-code .nd { color: light-dark(#AA22FF, #bc70ff) } /* Name.Decorator */
 .pdoc-code .ni { color: light-dark(#717171, #9ea3a8); font-weight: bold } /* Name.Entity */
 .pdoc-code .ne { color: light-dark(#CB3F38, #f7685c); font-weight: bold } /* Name.Exception */
 .pdoc-code .nf { color: light-dark(#0000FF, #a2c1ff) } /* Name.Function */
@@ -43,7 +43,7 @@ span.linenos { color: inherit; background-color: transparent; padding-left: 5px;
 .pdoc-code .nn { color: light-dark(#0000FF, #a2c1ff); font-weight: bold } /* Name.Namespace */
 .pdoc-code .nt { color: light-dark(#008000, #60c759); font-weight: bold } /* Name.Tag */
 .pdoc-code .nv { color: light-dark(#19177C, #eef2ff) } /* Name.Variable */
-.pdoc-code .ow { color: light-dark(#AA22FF, #ba69ff); font-weight: bold } /* Operator.Word */
+.pdoc-code .ow { color: light-dark(#AA22FF, #bc70ff); font-weight: bold } /* Operator.Word */
 .pdoc-code .w { color: light-dark(#bbbbbb, #575b60) } /* Text.Whitespace */
 .pdoc-code .mb { color: light-dark(#666666, #aaafb4) } /* Literal.Number.Bin */
 .pdoc-code .mf { color: light-dark(#666666, #aaafb4) } /* Literal.Number.Float */

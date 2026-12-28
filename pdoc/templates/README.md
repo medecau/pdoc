@@ -41,8 +41,16 @@ By default, pages follow the system's light or dark setting. To always show one 
 ```
 
 Colors are written as `light-dark(<light>, <dark>)`. A custom `theme.css` that does not set `--pdoc-color-scheme`
-always gets the light colors in the other stylesheets, so existing single-color themes look the same as before.
+always gets the light colors in the other stylesheets, so existing single-color themes keep working.
 See [`examples/dark-mode`](../../examples/dark-mode) for one.
+
+The icons of notes and warnings are drawn by a `::before` element in the text color. To use your own icon, hide it:
+
+```css
+.pdoc .alert.note::before {
+    display: none;
+}
+```
 
 If the docs are embedded in another page without `layout.css`, they use the `color-scheme` of that page.
 
@@ -54,7 +62,7 @@ made less vivid. To get the dark equivalent of a color, run:
 uv run test/test_theme.py "#3660a5"
 ```
 
-The same file tests that all pairs in the stylesheets match, and lists the few colors that were adjusted by hand.
+The same file tests all hex color pairs in the stylesheets and lists the ones that were adjusted by hand.
 
 ## Syntax Highlighting
 
@@ -64,6 +72,9 @@ Its light colors are generated as follows, the dark ones are derived as describe
 ```
 pygmentize -f html -a .pdoc-code -S <theme> > default/syntax-highlighting.css
 ```
+
+If your own `syntax-highlighting.css` only has colors for one mode, also set `--pdoc-color-scheme` to that mode as
+described above. Otherwise, the code is hard to read in the other one.
 
 The default theme is `default`, with extended padding added to the `.linenos` class.
 Alternative color schemes can be tested on [the Pygments website](https://pygments.org/demo/).

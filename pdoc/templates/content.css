@@ -31,6 +31,8 @@ This makes sure that the pdoc styling doesn't leak to the rest of the page when 
     padding: 1rem 1rem 1rem calc(1.5rem + 24px);
     border: 1px solid transparent;
     border-radius: .25rem;
+    background-repeat: no-repeat;
+    background-position: .75rem center;
     position: relative;
     margin-bottom: 1rem;
 }
@@ -192,11 +194,6 @@ This makes sure that the pdoc styling doesn't leak to the rest of the page when 
     background: none;
     border: none;
     padding: 0;
-}
-
-.pdoc kbd {
-    color: var(--pdoc-background);
-    background-color: var(--text);
 }
 
 .pdoc > section:not(.module-info) {

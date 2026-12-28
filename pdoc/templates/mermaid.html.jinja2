@@ -4,20 +4,26 @@
         border: none;
         background: none;
     }
+
+    @media screen {
+        /* This inverts lightness and keeps hues, like the dark colors in pdoc's stylesheets. */
+        .dark-diagrams .pdoc .mermaid svg {
+            filter: invert(1) hue-rotate(180deg);
+        }
+    }
 </style>
 <script type="module" defer>
     import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
 
-    /* Mermaid sets its colors in JavaScript, so it needs to be told which color scheme the page uses. */
-    const pageScheme = getComputedStyle(document.documentElement).colorScheme;
+    /* Mermaid always draws light diagrams. Mark the page if it is dark, so that the CSS above can adjust them. */
     const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
-    const followsSystem = pageScheme.includes("light") && pageScheme.includes("dark");
-    if (followsSystem ? systemDark.matches : pageScheme.includes("dark")) {
-        mermaid.initialize({theme: "dark"});
+    function updateColorScheme() {
+        const scheme = getComputedStyle(document.querySelector("main.pdoc")).colorScheme;
+        const isDark = scheme.includes("dark") && (systemDark.matches || !scheme.includes("light"));
+        document.documentElement.classList.toggle("dark-diagrams", isDark);
     }
-    if (followsSystem) {
-        systemDark.addEventListener("change", () => location.reload());
-    }
+    updateColorScheme();
+    systemDark.addEventListener("change", updateColorScheme);
 
     /* Re-invoke Mermaid when DOM content changes, for example during search. */
     document.addEventListener("DOMContentLoaded", () => {

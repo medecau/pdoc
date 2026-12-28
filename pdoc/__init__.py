@@ -516,7 +516,7 @@ You can find an example in [`examples/library-usage`](https://github.com/mitmpro
 from __future__ import annotations
 
 __docformat__ = "markdown"  # explicitly disable rST processing in the examples above.
-__version__ = "2026.12.0"  # this is read from setup.py
+__version__ = "2026.12.1"  # this is read from setup.py
 
 from pathlib import Path
 from typing import overload

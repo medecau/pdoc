@@ -11,9 +11,9 @@ pdoc color scheme, as light-dark(light, dark) pairs. See templates/README.md for
     --text: light-dark(#212529, #fff);
     --muted: light-dark(#6c757d, #98a1aa);
     --link: light-dark(#3660a5, #87b4ff);
-    --link-hover: light-dark(#1659c5, #69a1ff);
+    --link-hover: light-dark(#1659c5, #70a6ff);
     --code: light-dark(#f8f8f8, #262a2e);
-    --active: light-dark(#fff598, #433d00);
+    --active: light-dark(#fff598, #353000);
 
     --accent: light-dark(#eee, #2d3236);
     --accent2: light-dark(#c1c1c1, #52565b);
