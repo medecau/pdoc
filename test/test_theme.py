@@ -25,6 +25,7 @@ ADJUSTED = {
     "#1659c5": "#70a6ff",
     # Slightly lighter to be readable on all backgrounds.
     "#aa22ff": "#bc70ff",
+    "#757575": "#a0a5aa",
 }
 
 stylesheets = [

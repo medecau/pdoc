@@ -160,6 +160,11 @@ This makes sure that the pdoc styling doesn't leak to the rest of the page when 
     color: var(--link-hover);
 }
 
+.pdoc input::placeholder {
+    /* Chromium uses the same gray in light and dark mode. */
+    color: light-dark(#757575, #a0a5aa);
+}
+
 .pdoc blockquote {
     margin-left: 2rem;
 }
