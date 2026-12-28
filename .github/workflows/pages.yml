@@ -16,10 +16,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: mhils/workflows/checkout@8fe88b311a66c441e01edfebe4cd90d8a47fa335
-      - uses: mhils/workflows/setup-uv@8fe88b311a66c441e01edfebe4cd90d8a47fa335
-      - run: uv run --locked pdoc -o site -e pdoc=https://github.com/medecau/pdoc/blob/main/pdoc/ pdoc
-      - uses: actions/upload-pages-artifact@v4
+      - uses: mhils/workflows/checkout@589b2878317d2d57c315c5825f9a1cfe9c76a7c3
+      - uses: mhils/workflows/setup-uv@589b2878317d2d57c315c5825f9a1cfe9c76a7c3
+      - run: uv run --locked --python 3.14 pdoc -o site -e pdoc=https://github.com/medecau/pdoc/blob/main/pdoc/ pdoc
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site/
 

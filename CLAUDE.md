@@ -31,6 +31,7 @@ git merge upstream/main
 - To leave a change out, revert it after the merge, so that later merges do not bring it back.
 - After a merge that touches stylesheets, convert new upstream colors to `light-dark()` pairs. Do not merge conflicts in `test/testdata/*.html` by hand; regenerate the snapshots.
 - Resolve conflicts in `__version__`, the install instructions, and the fork notice in favor of the fork. The fork deleted `.github/workflows/release.yml`, `.github/workflows/docs.yml`, `.github/release`, and the `deploy` job in `main.yml`, which publish to PyPI and pdoc.dev; keep them deleted.
+- The fork also deleted `.python-version`. The workflows name their Python version themselves; without that, `mhils/workflows` falls back to 3.13, where regenerating snapshots fails.
 - `.github/workflows/pages.yml` is the fork's own. It publishes the API documentation of the `pdoc` module to https://medecau.github.io/pdoc/ on every push to `main`. It has a different name than upstream's `docs.yml` to avoid merge conflicts.
 
 ## Commands
@@ -93,7 +94,7 @@ Most behavior is covered by `test/test_snapshot.py`: each `Snapshot("id")` rende
 
 To add a case, extend a fixture or create one, add it to the `snapshots` list, regenerate, and review the diff of the generated files. Unknown ids are silently ignored, so check that the files were written. Regeneration turns warnings into errors; declare expected ones with `Snapshot(warnings=[...])`.
 
-Version-specific syntax goes in the matching `misc_py3XX.py`, registered with `min_version` and listed under `[tool.ruff.per-file-target-version]` in `pyproject.toml`. If it needs a newer Python than `.python-version`, regeneration skips it and exits 1. `misc_py314.py` is not registered yet: the `snapshots` list contains `misc_py313` twice instead.
+Version-specific syntax goes in the matching `misc_py3XX.py`, registered with `min_version` and listed under `[tool.ruff.per-file-target-version]` in `pyproject.toml`. Regeneration skips snapshots that need a newer Python than the one in use and exits 1, so use 3.14 or later (`uv run --python 3.14 test/test_snapshot.py`). `misc_py314.py` is not registered yet: the `snapshots` list contains `misc_py313` twice instead.
 
 ## Keeping documentation current
 
