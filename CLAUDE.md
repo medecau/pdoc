@@ -29,6 +29,7 @@ git merge upstream/main
 
 - With `fetch.pruneTags` enabled, a plain `git fetch upstream` deletes the fork's local tags and brings in upstream's, even with `--no-tags`. Never push upstream's `v16.x`-style tags.
 - To leave a change out, revert it after the merge, so that later merges do not bring it back.
+- After a merge that touches stylesheets, convert new upstream colors to `light-dark()` pairs. Do not merge conflicts in `test/testdata/*.html` by hand; regenerate the snapshots.
 - Resolve conflicts in `__version__`, the install instructions, and the fork notice in favor of the fork. The fork deleted `.github/workflows/release.yml`, `.github/workflows/docs.yml`, `.github/release`, and the `deploy` job in `main.yml`, which publish to PyPI and pdoc.dev; keep them deleted.
 
 ## Commands
@@ -83,6 +84,7 @@ uv run docs/make.py                      # build upstream's website into docs/ (
   - `configure()` clears no caches. `docstrings.convert`, `to_html`, and `highlight` are cached on their arguments, so an option that changes their output must be passed as an argument, not read from `env.globals` inside them. Otherwise output depends on render order.
 - **Importing user code:** `extract.mock_some_common_side_effects` replaces stdout, stderr, and stdin and blocks most subprocesses during import, so `print` debugging there shows nothing.
 - **Templates are public API.** Users extend them, so blocks and `{% defaultmacro %}` names need to stay stable. Moved files remain in `templates/deprecated/`, which is searched last. `~/.config/pdoc` (or `$XDG_CONFIG_HOME/pdoc`) is searched before the built-in templates, so local overrides there change local output.
+- **Light and dark mode** depends only on the CSS `color-scheme` property. `theme.css` sets `--pdoc-color-scheme`, `layout.css` applies it, and every color is a `light-dark()` pair. Do not use `prefers-color-scheme` queries in the stylesheets: they ignore custom single-color themes and the color scheme of pages that embed pdoc. Dark colors are derived, not picked: get them from `uv run test/test_theme.py "#rrggbb"`, which is also the test that checks them.
 
 ## Snapshot tests
 

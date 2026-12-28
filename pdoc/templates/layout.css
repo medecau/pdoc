@@ -14,6 +14,18 @@ html, main {
     scroll-behavior: smooth;
 }
 
+:root {
+    /* Set here and not in theme.css, so that embedded docs use the color scheme of the surrounding page. */
+    color-scheme: var(--pdoc-color-scheme, normal);
+}
+
+@media print {
+    :root {
+        /* paper is always light */
+        color-scheme: light;
+    }
+}
+
 body {
     background-color: var(--pdoc-background);
 }
@@ -120,7 +132,7 @@ nav.pdoc {
     --indent: 1.5rem;
     background-color: var(--accent);
     border-right: 1px solid var(--accent2);
-    box-shadow: 0 0 20px rgba(50, 50, 50, .2) inset;
+    box-shadow: 0 0 20px light-dark(rgba(50, 50, 50, .2), rgba(0, 0, 0, .2)) inset;
     padding: 0 0 0 var(--pad);
     overflow-wrap: anywhere;
     scrollbar-width: thin; /* Scrollbar width on Firefox */

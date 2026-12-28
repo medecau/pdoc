@@ -366,6 +366,17 @@ pdoc -t . ./demo.py
 See [`examples/`](https://github.com/mitmproxy/pdoc/tree/main/examples/)
 for more examples.
 
+## ...switch between light and dark mode?
+
+pdoc's default template follows the light or dark setting of your operating system or browser.
+To always use one of the two, create a file titled `custom.css` in your template directory with the following contents:
+
+```css
+:root {
+    --pdoc-color-scheme: light; /* or dark */
+}
+```
+
 
 ## ...pass arguments to the Jinja2 template?
 

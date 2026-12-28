@@ -4,7 +4,13 @@
 {% block style %}
     <style>{% include "resources/bootstrap-reboot.min.css" %}</style>
     <style>
+        :root {
+            color-scheme: light dark;
+        }
+
         body {
+            color: light-dark(#212529, #fff);
+            background-color: light-dark(#fff, #212529);
             padding: 2rem;
             max-width: 54rem;
         }

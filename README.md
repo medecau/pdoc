@@ -18,6 +18,8 @@ Most upstream changes are merged into this fork. The package name, import name, 
 
 * Installation is from this repository only, see below.
 * Versions are date-based (`YYYY.M.N`, for example `2026.12.0`) and unrelated to upstream's version numbers.
+* The default template follows the system's light or dark setting, see
+  [Light and Dark Mode](pdoc/templates/README.md#light-and-dark-mode).
 
 
 # Example

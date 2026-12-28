@@ -1,21 +1,25 @@
-/* pdoc color scheme (see also: examples/dark-mode) */
+/*
+pdoc color scheme, as light-dark(light, dark) pairs. See templates/README.md for how the dark colors are chosen.
+*/
 :root {
-    --pdoc-background: #fff;
+    /* Follow the system setting. Use "light" or "dark" to always show one of the two. */
+    --pdoc-color-scheme: light dark;
+    --pdoc-background: light-dark(#fff, #212529);
 }
 
 .pdoc {
-    --text: #212529;
-    --muted: #6c757d;
-    --link: #3660a5;
-    --link-hover: #1659c5;
-    --code: #f8f8f8;
-    --active: #fff598;
+    --text: light-dark(#212529, #fff);
+    --muted: light-dark(#6c757d, #98a1aa);
+    --link: light-dark(#3660a5, #87b4ff);
+    --link-hover: light-dark(#1659c5, #69a1ff);
+    --code: light-dark(#f8f8f8, #262a2e);
+    --active: light-dark(#fff598, #433d00);
 
-    --accent: #eee;
-    --accent2: #c1c1c1;
+    --accent: light-dark(#eee, #2d3236);
+    --accent2: light-dark(#c1c1c1, #52565b);
 
-    --nav-hover: rgba(255, 255, 255, 0.5);
-    --name: #0066BB;
-    --def: #008800;
-    --annotation: #007020;
+    --nav-hover: light-dark(rgba(255, 255, 255, 0.5), rgba(33, 37, 41, 0.5));
+    --name: light-dark(#0066BB, #6fb3ff);
+    --def: light-dark(#008800, #53c04c);
+    --annotation: light-dark(#007020, #78d27f);
 }
