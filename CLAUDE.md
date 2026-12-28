@@ -31,6 +31,7 @@ git merge upstream/main
 - To leave a change out, revert it after the merge, so that later merges do not bring it back.
 - After a merge that touches stylesheets, convert new upstream colors to `light-dark()` pairs. Do not merge conflicts in `test/testdata/*.html` by hand; regenerate the snapshots.
 - Resolve conflicts in `__version__`, the install instructions, and the fork notice in favor of the fork. The fork deleted `.github/workflows/release.yml`, `.github/workflows/docs.yml`, `.github/release`, and the `deploy` job in `main.yml`, which publish to PyPI and pdoc.dev; keep them deleted.
+- `.github/workflows/pages.yml` is the fork's own. It publishes the API documentation of the `pdoc` module to https://medecau.github.io/pdoc/ on every push to `main`. It has a different name than upstream's `docs.yml` to avoid merge conflicts.
 
 ## Commands
 
@@ -58,7 +59,7 @@ uv run docs/make.py                      # build upstream's website into docs/ (
 
 - Arguments after `tox -e py --` replace the default `-m "not slow"`, so `uv run tox -e py -- -vvv` runs the slow tests too. CI does this.
 - CI requires 100% coverage on Python 3.14 (Linux, macOS, Windows), measured with the slow tests. The fast subset alone can report 99%.
-- No GitHub Actions run had happened on the fork as of 2026-12-28, so run lint and the full tests locally before pushing. Upstream's autofix job, which applies `ruff` fixes, formatting, and regenerated snapshots, should not be relied on either.
+- Run lint and the full tests locally before pushing. Upstream's autofix job, which applies `ruff` fixes, formatting, and regenerated snapshots, should not be relied on.
 - The tox environments do not install pytest, ruff, or mypy; those run from `.venv`. As a result, `old-dependencies` currently runs the tests against the locked versions, so a pass there does not prove compatibility with the lowest ones.
 - `render_options` and `type_checking_imports` fail when run alone, because they rely on an earlier snapshot putting `test/testdata` on `sys.path`. Put another id first: `uv run test/test_snapshot.py misc render_options`.
 
@@ -98,7 +99,7 @@ Version-specific syntax goes in the matching `misc_py3XX.py`, registered with `m
 
 When a change affects behavior, preferences, workflow, or project direction, update every file it makes outdated in the same change:
 
-- `pdoc/__init__.py` docstring: this is the user documentation (`uv run pdoc pdoc`). Its list of Markdown extras should match `markdown_extensions` in `render_helpers.py`.
+- `pdoc/__init__.py` docstring: this is the user documentation, published at https://medecau.github.io/pdoc/ (locally: `uv run pdoc pdoc`). Its list of Markdown extras should match `markdown_extensions` in `render_helpers.py`.
 - `README.md`: the fork notice, the differences from upstream, and the install instructions.
 - `CONTRIBUTING.md`, `pdoc/templates/README.md`, and `examples/`: whichever describe what changed.
 - `CLAUDE.md`: commands, architecture, and any preference or change of direction the maintainer states, including in conversation.

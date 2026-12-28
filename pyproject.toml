@@ -34,7 +34,7 @@ classifiers = [
 [project.urls]
 Homepage = "https://pdoc.dev"
 Source = "https://github.com/medecau/pdoc/"
-Documentation = "https://pdoc.dev/docs/pdoc.html"
+Documentation = "https://medecau.github.io/pdoc/pdoc.html"
 Issues = "https://github.com/mitmproxy/pdoc/issues"
 
 [project.scripts]
