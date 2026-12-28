@@ -454,7 +454,7 @@ code, then it will automatically attach the docstring for `Dog.bark` to
     This means your Python modules will be executed/imported when pdoc runs.
   - **HTML Output:** pdoc only supports HTML as an output format. If you want to use pdoc with a static site
     generator that only accepts Markdown, that may work nonetheless – take a look at
-    [integrating pdoc into other systems](https://pdoc.dev/docs/pdoc.html#integrate-pdoc-into-other-systems).
+    [integrating pdoc into other systems](https://medecau.github.io/pdoc/pdoc.html#integrate-pdoc-into-other-systems).
 
 
 # Markdown Support
@@ -516,7 +516,7 @@ You can find an example in [`examples/library-usage`](https://github.com/mitmpro
 from __future__ import annotations
 
 __docformat__ = "markdown"  # explicitly disable rST processing in the examples above.
-__version__ = "2026.12.1"  # this is read from setup.py
+__version__ = "2026.12.2"  # this is read from setup.py
 
 from pathlib import Path
 from typing import overload

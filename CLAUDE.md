@@ -18,6 +18,7 @@ What follows from that:
 - Keep the package name, import name, and public API compatible with upstream.
 - Do not rebase or force-push `main`: lockfiles in other projects point at its commits.
 - Leave `CHANGELOG.md` and the website sources in `docs/` as upstream has them.
+- The project's website is https://medecau.github.io/pdoc/pdoc.html, also in the footer of generated pages. Link to pdoc.dev only for what the fork does not publish (the demos, logo, and favicon) or when referring to upstream itself. Convert new pdoc.dev links after a merge.
 
 To pull in upstream changes (add the remote once with `git remote add --no-tags upstream https://github.com/mitmproxy/pdoc.git`):
 

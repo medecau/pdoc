@@ -164,7 +164,7 @@ def precompile_index(documents: list[dict], compile_js: Path) -> str:
                 f"pdoc failed to precompile the search index: {e}\n"
                 f"Search will work, but may be slower. "
                 f"This error may only show up now because your index has reached a certain size. "
-                f"See https://pdoc.dev/docs/pdoc/search.html for details."
+                f"See https://medecau.github.io/pdoc/pdoc/search.html for details."
             )
             if isinstance(e, subprocess.CalledProcessError):
                 print(f"{' Node.js Output ':=^80}")

@@ -32,7 +32,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://pdoc.dev"
+Homepage = "https://medecau.github.io/pdoc/pdoc.html"
 Source = "https://github.com/medecau/pdoc/"
 Documentation = "https://medecau.github.io/pdoc/pdoc.html"
 Issues = "https://github.com/mitmproxy/pdoc/issues"
