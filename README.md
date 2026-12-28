@@ -84,6 +84,8 @@ As an open source project, pdoc welcomes contributions of all forms.
 
 ## pdoc vs. pdoc3
 
+_This fork (medecau/pdoc) intentionally leaves this section intact._
+
 This project is not associated with "pdoc3", which often falsely assumes our name.
 Quoting [@BurntSushi](https://github.com/BurntSushi), the original author of pdoc:
 
